@@ -10,14 +10,14 @@ package: senangwebs-frame
 ## Quick Reference
 
 - **Purpose**: Responsive slider/carousel with touch navigation and autoplay
-- **Source entry**: `src/js/swf.js`
-- **Published entries**: `dist/swf.js` and `dist/swf.css`
+- **Entry**: `src/js/swf.js` → `dist/swf.js` (main), `dist/swf.min.js` (CDN), `dist/swf.css`, `dist/swf.min.css`
+- **Global**: `SWF`
 - **Dependencies**: none
-- **Scripts**: `npm run build`, `npm run dev`, `npm run test`
+- **Scripts**: `npm run build`, `npm run dev`, `npm run prepack`, `npm test`
 
 ## Workflow
 
-Start in `C:\wamp64\www\sw-libraries\senangwebs-frame`. Read `README.md`, `package.json`, and touched source files. Match existing patterns and the `swf-` CSS prefix.
+Work from the repository root. Read `README.md`, `package.json`, and the source files you will touch before editing. Match existing patterns and the `swf-` CSS prefix.
 
 ## HTML Data Attributes
 
@@ -47,15 +47,15 @@ const slider = new SWF(element, options);
 // infinityLoop, startIndex, responsive
 ```
 
-### Events
-
-- `swf:change` - fired after a slide transition with `{ index, slide }`
-
 ### Methods
 
 - `next()`, `prev()`, `goToSlide(index)`
 - `startAutoplay()`, `pauseAutoplay()`
 - `destroy()`
+
+### Events
+
+- `swf:change` - fired after a slide transition with `{ index, slide }`
 
 ## Focus Areas
 
@@ -76,12 +76,14 @@ const slider = new SWF(element, options);
 - Listeners are registered with an AbortController signal; destroy() aborts them all — do not reintroduce unbound removals
 - Generated buttons must use `type="button"` so they never submit enclosing forms
 - Clone slides (seamless loop) must stay `aria-hidden`, `inert`, and stripped of `id`/`name` attributes
-- Keep the src header version comment in sync with `package.json` (checked by `scripts/verify-package.js`)
+- Keep the src header version comment and the version returned in `src/js/swf.js` in sync with `package.json` (checked by `scripts/verify-package.js`)
 
 ## Validation
 
 ```bash
 npm run build
-npm test
+npm test          # node scripts/verify-package.js
 npm pack --dry-run
 ```
+
+Ask the user before running any unit tests, including scripts that run them, unless they have already allowed it in this session.
